@@ -1,0 +1,14 @@
+{
+  "name": "workflow-c-replication",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix subject ci",
+    "verify": "node scripts/verify.mjs",
+    "test": "npm --prefix subject test",
+    "coverage": "node scripts/coverage.mjs",
+    "mutation": "node scripts/mutation.mjs",
+    "compare": "node scripts/compare.mjs"
+  }
+}

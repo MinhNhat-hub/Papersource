@@ -1,0 +1,201 @@
+11:58:38 (11104) INFO ProjectReader Found 2 of 74 file(s) to be mutated.
+11:58:39 (11104) INFO Instrumenter Instrumented 2 source file(s) with 63 mutant(s)
+11:58:39 (11104) INFO ConcurrencyTokenProvider Creating 2 test runner process(es).
+11:58:42 (11104) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+11:59:08 (11104) INFO DryRunExecutor Initial test run succeeded. Ran 33 tests in 25 seconds (net 11499.4349 ms, overhead 14249.5651 ms).
+
+All tests
+  admin-dashboard.test.tsx
+    ~ admin dashboard workflows test_lists_only_pending_orders_in_assignment_tab_and_assigns_selected_shipper [line 54] (covered 16)
+    ~ admin dashboard workflows test_displays_all_orders_in_tracking_tab_and_updates_realtime_status [line 114] (covered 16)
+    ~ admin dashboard workflows test_enforces_issue_resolution_rules_blocks_early_return_and_three_attempt_unresolved_rule [line 150] (covered 16)
+    ~ admin dashboard workflows test_approves_rejects_with_reason_and_completes_active_return_requests [line 272] (covered 16)
+    ~ admin dashboard workflows test_loads_order_detail_before_returning_when_issue_order_is_not_in_list [line 358] (covered 16)
+    ~ admin dashboard workflows test_cancelling_return_confirmation_keeps_order_unchanged [line 409] (covered 16)
+  auth-login.test.tsx
+    ✘ authentication login and access boundaries test_renders_login_screen_with_exact_title_and_register_link [line 16] (covered 0)
+    ✘ authentication login and access boundaries test_shows_missing_field_errors_when_email_or_password_is_empty [line 28] (covered 0)
+    ✘ authentication login and access boundaries test_trims_and_lowercases_email_on_login_and_navigates_by_role [line 42] (covered 0)
+    ✘ authentication login and access boundaries test_displays_identical_error_message_for_any_rejected_credentials [line 89] (covered 0)
+    ✘ authentication login and access boundaries test_redirects_unauthenticated_users_to_login_and_blocks_wrong_role_screens [line 146] (covered 0)
+    ✘ authentication login and access boundaries test_logs_out_immediately_when_clicking_header_logout_button [line 189] (covered 0)
+  customer-orders.test.tsx
+    ✓ customer order list, creation, and details workflows test_renders_customer_home_with_orders_and_without_search_or_money_fields [line 93] (killed 4)
+    ✘ customer order list, creation, and details workflows test_validates_duplicate_products_invalid_quantities_and_recipient_limits_on_create [line 115] (covered 0)
+    ✘ customer order list, creation, and details workflows test_preserves_draft_on_edit_cancels_immediately_or_submits_trimmed_order [line 156] (covered 0)
+    ✓ customer order list, creation, and details workflows test_renders_chronological_timeline_shipment_tab_and_role_specific_actions [line 221] (killed 6)
+    ~ customer order list, creation, and details workflows test_admin_cancelling_lost_confirmation_sends_nothing [line 291] (covered 30)
+    ~ customer order list, creation, and details workflows test_admin_confirms_returned_goods_only_after_dialog_confirmation [line 318] (covered 30)
+  customer-returns-realtime.test.tsx
+    ✓ customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested [line 77] (killed 7)
+    ✓ customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request [line 140] (killed 7)
+    ~ customer returns, eligibility rules, and real-time updates test_lists_customer_return_requests_with_rejection_reason_when_rejected [line 190] (covered 16)
+    ~ customer returns, eligibility rules, and real-time updates test_updates_order_details_and_scoped_notifications_realtime_and_after_reconnect [line 233] (covered 30)
+  shipper-delivery.test.tsx
+    ~ shipper delivery management workflows test_renders_shipper_assigned_shipments_and_action_visibility_matrix [line 79] (covered 16)
+    ~ shipper delivery management workflows test_requires_confirmation_dialog_before_updating_status_or_reporting_issue [line 127] (covered 16)
+    ~ shipper delivery management workflows test_opens_status_history_timeline_from_shipment_card [line 198] (covered 30)
+    ~ shipper delivery management workflows test_reloads_shipments_after_server_rejects_redelivery [line 218] (covered 16)
+  validation-and-date.test.ts
+    ✓ date and return window formatting test_formats_timestamp_as_dd_mm_yyyy_hh_mm_in_utc_plus_7 [line 12] (killed 10)
+    ✓ date and return window formatting test_handles_empty_or_invalid_timestamp_safely [line 17] (killed 8)
+    ✓ date and return window formatting test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after [line 23] (killed 5)
+    ✘ validation rules test_rejects_empty_and_whitespace_login_inputs_without_enforcing_min_password_length [line 37] (covered 0)
+    ✘ validation rules test_validates_register_boundaries_including_whitespace_password_and_max_lengths [line 45] (covered 0)
+    ✘ validation rules test_rejects_duplicate_products_and_non_integer_or_non_positive_quantities [line 81] (covered 0)
+    ✘ validation rules test_validates_recipient_fields_and_free_text_500_char_limit [line 101] (covered 0)
+
+[NoCoverage] StringLiteral
+src/utils/date.ts:13:48
+-       return typeof value === 'string' ? value : '—';
++       return typeof value === 'string' ? value : "";
+
+[NoCoverage] BlockStatement
+src/utils/date.ts:41:77
+-     if (Number.isNaN(deliveredDate.getTime()) || Number.isNaN(now.getTime())) {
+-       return false;
+-     }
++     if (Number.isNaN(deliveredDate.getTime()) || Number.isNaN(now.getTime())) {}
+
+[NoCoverage] BooleanLiteral
+src/utils/date.ts:42:12
+-       return false;
++       return true;
+
+[Survived] ConditionalExpression
+src/utils/date.ts:13:12
+-       return typeof value === 'string' ? value : '—';
++       return true ? value : '—';
+Tests ran:
+    date and return window formatting test_handles_empty_or_invalid_timestamp_safely
+
+
+[Survived] BlockStatement
+src/utils/date.ts:37:21
+-     if (!deliveredAt) {
+-       return false;
+-     }
++     if (!deliveredAt) {}
+Tests ran:
+    date and return window formatting test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after
+
+
+[Survived] ConditionalExpression
+src/utils/date.ts:37:7
+-     if (!deliveredAt) {
++     if (false) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+    date and return window formatting test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after
+
+
+[Survived] ConditionalExpression
+src/utils/date.ts:41:7
+-     if (Number.isNaN(deliveredDate.getTime()) || Number.isNaN(now.getTime())) {
++     if (false) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+    date and return window formatting test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after
+
+
+[Survived] LogicalOperator
+src/utils/date.ts:41:7
+-     if (Number.isNaN(deliveredDate.getTime()) || Number.isNaN(now.getTime())) {
++     if (Number.isNaN(deliveredDate.getTime()) && Number.isNaN(now.getTime())) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+    date and return window formatting test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after
+
+
+[Survived] ConditionalExpression
+src/utils/date.ts:49:10
+-     return elapsedMinutes >= 0 && elapsedMinutes <= APP_CONFIG.DELIVERY_RULES.RETURN_WINDOW_MINUTES;
++     return true && elapsedMinutes <= APP_CONFIG.DELIVERY_RULES.RETURN_WINDOW_MINUTES;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+    date and return window formatting test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after
+
+
+[NoCoverage] BlockStatement
+src/utils/order.ts:69:74
+-         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {
+-           return a.index - b.index;
+-         }
++         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {}
+
+[NoCoverage] ArithmeticOperator
+src/utils/order.ts:70:16
+-           return a.index - b.index;
++           return a.index + b.index;
+
+[Survived] ConditionalExpression
+src/utils/order.ts:69:11
+-         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {
++         if (false) {
+Tests ran:
+    customer order list, creation, and details workflows test_renders_chronological_timeline_shipment_tab_and_role_specific_actions
+    customer order list, creation, and details workflows test_admin_cancelling_lost_confirmation_sends_nothing
+    customer order list, creation, and details workflows test_admin_confirms_returned_goods_only_after_dialog_confirmation
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/utils/order.ts:69:11
+-         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {
++         if ((Number.isNaN(timeA) || Number.isNaN(timeB)) && timeA === timeB) {
+Tests ran:
+    customer order list, creation, and details workflows test_renders_chronological_timeline_shipment_tab_and_role_specific_actions
+    customer order list, creation, and details workflows test_admin_cancelling_lost_confirmation_sends_nothing
+    customer order list, creation, and details workflows test_admin_confirms_returned_goods_only_after_dialog_confirmation
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/utils/order.ts:69:11
+-         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {
++         if (false || timeA === timeB) {
+Tests ran:
+    customer order list, creation, and details workflows test_renders_chronological_timeline_shipment_tab_and_role_specific_actions
+    customer order list, creation, and details workflows test_admin_cancelling_lost_confirmation_sends_nothing
+    customer order list, creation, and details workflows test_admin_confirms_returned_goods_only_after_dialog_confirmation
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/utils/order.ts:69:11
+-         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {
++         if (Number.isNaN(timeA) && Number.isNaN(timeB) || timeA === timeB) {
+Tests ran:
+    customer order list, creation, and details workflows test_renders_chronological_timeline_shipment_tab_and_role_specific_actions
+    customer order list, creation, and details workflows test_admin_cancelling_lost_confirmation_sends_nothing
+    customer order list, creation, and details workflows test_admin_confirms_returned_goods_only_after_dialog_confirmation
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/utils/order.ts:69:57
+-         if (Number.isNaN(timeA) || Number.isNaN(timeB) || timeA === timeB) {
++         if (Number.isNaN(timeA) || Number.isNaN(timeB) || false) {
+Tests ran:
+    customer order list, creation, and details workflows test_renders_chronological_timeline_shipment_tab_and_role_specific_actions
+    customer order list, creation, and details workflows test_admin_cancelling_lost_confirmation_sends_nothing
+    customer order list, creation, and details workflows test_admin_confirms_returned_goods_only_after_dialog_confirmation
+  and 4 more tests!
+
+
+Ran 2.52 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  74.60 |   81.03 |       47 |         0 |         11 |        5 |        0 |
+ date.ts  |  80.85 |   86.36 |       38 |         0 |          6 |        3 |        0 |
+ order.ts |  56.25 |   64.29 |        9 |         0 |          5 |        2 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+12:01:09 (11104) INFO JsonReporter Your report can be found at: file:///../output/mutation/order-date.json
+12:01:09 (11104) INFO MutationTestExecutor Done in 2 minutes and 31 seconds.
+12:01:09 (11104) INFO TemporaryDirectory Failed to delete stryker temp directory .\.stryker-tmp-order-date\sandbox-5iziKD

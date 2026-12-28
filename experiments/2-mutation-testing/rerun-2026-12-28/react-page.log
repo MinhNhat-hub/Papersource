@@ -1,0 +1,478 @@
+11:58:38 (24644) INFO ProjectReader Found 1 of 74 file(s) to be mutated.
+11:58:39 (24644) INFO Instrumenter Instrumented 1 source file(s) with 135 mutant(s)
+11:58:39 (24644) INFO ConcurrencyTokenProvider Creating 2 test runner process(es).
+11:58:42 (24644) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+11:58:48 (24644) INFO DryRunExecutor Initial test run succeeded. Ran 4 tests in 5 seconds (net 990.5245000000004 ms, overhead 4923.4755 ms).
+
+All tests/customer-returns-realtime.test.tsx
+  ✓ customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested [line 77] (killed 27)
+  ✓ customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request [line 140] (killed 48)
+  ✘ customer returns, eligibility rules, and real-time updates test_lists_customer_return_requests_with_rejection_reason_when_rejected [line 190] (covered 0)
+  ✘ customer returns, eligibility rules, and real-time updates test_updates_order_details_and_scoped_notifications_realtime_and_after_reconnect [line 233] (covered 0)
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:39:44
+-       (item) => item.orderId === order.id || getReturnOrderCode(item) === orderCode
++       (item) => item.orderId === order.id || false
+
+[NoCoverage] EqualityOperator
+src/features/returns/ReturnRequestPage.tsx:39:44
+-       (item) => item.orderId === order.id || getReturnOrderCode(item) === orderCode
++       (item) => item.orderId === order.id || getReturnOrderCode(item) !== orderCode
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:67:14
+-       if (!id) {
+-         setIneligibleReason('Không tìm thấy mã đơn hàng.');
+-         setLoading(false);
+-         return;
+-       }
++       if (!id) {}
+
+[NoCoverage] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:68:27
+-         setIneligibleReason('Không tìm thấy mã đơn hàng.');
++         setIneligibleReason("");
+
+[NoCoverage] BooleanLiteral
+src/features/returns/ReturnRequestPage.tsx:69:18
+-         setLoading(false);
++         setLoading(true);
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:75:22
+-           if (!active) {
+-             return;
+-           }
++           if (!active) {}
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:82:23
+-         .catch((err) => {
+-           if (!active) {
+-             return;
+-           }
+-           if (err instanceof ApiClientError) {
+-             setApiError({ message: err.message, code: err.code, traceId: err.traceId });
+-           } else {
+-             setApiError({ message: 'Không thể kiểm tra điều kiện hoàn hàng cho đơn hàng.' });
+-           }
+-         })
++         .catch((err) => {})
+
+[NoCoverage] BooleanLiteral
+src/features/returns/ReturnRequestPage.tsx:83:13
+-           if (!active) {
++           if (active) {
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:83:13
+-           if (!active) {
++           if (true) {
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:83:13
+-           if (!active) {
++           if (false) {
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:83:22
+-           if (!active) {
+-             return;
+-           }
++           if (!active) {}
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:86:13
+-           if (err instanceof ApiClientError) {
++           if (true) {
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:86:13
+-           if (err instanceof ApiClientError) {
++           if (false) {
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:86:44
+-           if (err instanceof ApiClientError) {
+-             setApiError({ message: err.message, code: err.code, traceId: err.traceId });
+-           } else {
++           if (err instanceof ApiClientError) {} else {
+
+[NoCoverage] ObjectLiteral
+src/features/returns/ReturnRequestPage.tsx:87:23
+-             setApiError({ message: err.message, code: err.code, traceId: err.traceId });
++             setApiError({});
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:88:16
+-           } else {
+-             setApiError({ message: 'Không thể kiểm tra điều kiện hoàn hàng cho đơn hàng.' });
+-           }
++           } else {}
+
+[NoCoverage] ObjectLiteral
+src/features/returns/ReturnRequestPage.tsx:89:23
+-             setApiError({ message: 'Không thể kiểm tra điều kiện hoàn hàng cho đơn hàng.' });
++             setApiError({});
+
+[NoCoverage] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:89:34
+-             setApiError({ message: 'Không thể kiểm tra điều kiện hoàn hàng cho đơn hàng.' });
++             setApiError({ message: "" });
+
+[NoCoverage] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:103:57
+-     const orderCode = order ? getOrderCode(order) : id ?? '';
++     const orderCode = order ? getOrderCode(order) : id ?? "Stryker was here!";
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:107:31
+-       if (!order || submitting) {
+-         return;
+-       }
++       if (!order || submitting) {}
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:137:19
+-       } catch (err) {
+-         if (err instanceof ApiClientError) {
+-           setApiError({ message: err.message, code: err.code, traceId: err.traceId });
+-         } else {
+-           setApiError({ message: 'Không thể gửi yêu cầu hoàn hàng.' });
+-         }
+-       } finally {
++       } catch (err) {} finally {
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:138:11
+-         if (err instanceof ApiClientError) {
++         if (true) {
+
+[NoCoverage] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:138:11
+-         if (err instanceof ApiClientError) {
++         if (false) {
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:138:42
+-         if (err instanceof ApiClientError) {
+-           setApiError({ message: err.message, code: err.code, traceId: err.traceId });
+-         } else {
++         if (err instanceof ApiClientError) {} else {
+
+[NoCoverage] ObjectLiteral
+src/features/returns/ReturnRequestPage.tsx:139:21
+-           setApiError({ message: err.message, code: err.code, traceId: err.traceId });
++           setApiError({});
+
+[NoCoverage] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:140:14
+-         } else {
+-           setApiError({ message: 'Không thể gửi yêu cầu hoàn hàng.' });
+-         }
++         } else {}
+
+[NoCoverage] ObjectLiteral
+src/features/returns/ReturnRequestPage.tsx:141:21
+-           setApiError({ message: 'Không thể gửi yêu cầu hoàn hàng.' });
++           setApiError({});
+
+[NoCoverage] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:141:32
+-           setApiError({ message: 'Không thể gửi yêu cầu hoàn hàng.' });
++           setApiError({ message: "" });
+
+[NoCoverage] ArrowFunction
+src/features/returns/ReturnRequestPage.tsx:175:22
+-             onDismiss={() => setApiError(null)}
++             onDismiss={() => undefined}
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:39:15
+-       (item) => item.orderId === order.id || getReturnOrderCode(item) === orderCode
++       (item) => true
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+
+
+[Survived] LogicalOperator
+src/features/returns/ReturnRequestPage.tsx:39:15
+-       (item) => item.orderId === order.id || getReturnOrderCode(item) === orderCode
++       (item) => item.orderId === order.id && getReturnOrderCode(item) === orderCode
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:39:15
+-       (item) => item.orderId === order.id || getReturnOrderCode(item) === orderCode
++       (item) => false || getReturnOrderCode(item) === orderCode
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+
+
+[Survived] EqualityOperator
+src/features/returns/ReturnRequestPage.tsx:39:15
+-       (item) => item.orderId === order.id || getReturnOrderCode(item) === orderCode
++       (item) => item.orderId !== order.id || getReturnOrderCode(item) === orderCode
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+
+
+[Survived] BooleanLiteral
+src/features/returns/ReturnRequestPage.tsx:53:42
+-     const [loading, setLoading] = useState(true);
++     const [loading, setLoading] = useState(false);
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:67:9
+-       if (!id) {
++       if (false) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:75:13
+-           if (!active) {
++           if (false) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] CallExpression
+src/features/returns/ReturnRequestPage.tsx:78:9
+-           rememberOrder(loadedOrder);
++           ;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:93:13
+-           if (active) {
++           if (true) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:98:18
+-       return () => {
+-         active = false;
+-       };
++       return () => {};
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] BooleanLiteral
+src/features/returns/ReturnRequestPage.tsx:99:16
+-         active = false;
++         active = true;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ArrayDeclaration
+src/features/returns/ReturnRequestPage.tsx:101:6
+-     }, [id]);
++     }, []);
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] LogicalOperator
+src/features/returns/ReturnRequestPage.tsx:103:51
+-     const orderCode = order ? getOrderCode(order) : id ?? '';
++     const orderCode = order ? getOrderCode(order) : id && '';
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] CallExpression
+src/features/returns/ReturnRequestPage.tsx:106:5
+-       event.preventDefault();
++       ;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:107:9
+-       if (!order || submitting) {
++       if (false) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] LogicalOperator
+src/features/returns/ReturnRequestPage.tsx:107:9
+-       if (!order || submitting) {
++       if (!order && submitting) {
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:117:17
+-         required: reason === 'OTHER',
++         required: true,
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:119:19
+-         fieldLabel: 'Mô tả chi tiết',
++         fieldLabel: "",
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] CallExpression
+src/features/returns/ReturnRequestPage.tsx:128:5
+-       setApiError(null);
++       ;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] BooleanLiteral
+src/features/returns/ReturnRequestPage.tsx:129:19
+-       setSubmitting(true);
++       setSubmitting(false);
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] MethodExpression
+src/features/returns/ReturnRequestPage.tsx:134:16
+-           notes: notes.trim() || undefined,
++           notes: notes || undefined,
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] BlockStatement
+src/features/returns/ReturnRequestPage.tsx:143:15
+-       } finally {
+-         setSubmitting(false);
+-       }
++       } finally {}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] BooleanLiteral
+src/features/returns/ReturnRequestPage.tsx:144:21
+-         setSubmitting(false);
++         setSubmitting(true);
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:170:8
+-         {apiError && (
+-           <ErrorBanner
+-             message={apiError.message}
+-             code={apiError.code}
+-             traceId={apiError.traceId}
+-             onDismiss={() => setApiError(null)}
+-           />
+-         )}
++         {true}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ConditionalExpression
+src/features/returns/ReturnRequestPage.tsx:170:8
+-         {apiError && (
+-           <ErrorBanner
+-             message={apiError.message}
+-             code={apiError.code}
+-             traceId={apiError.traceId}
+-             onDismiss={() => setApiError(null)}
+-           />
+-         )}
++         {false}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ArrowFunction
+src/features/returns/ReturnRequestPage.tsx:188:24
+-                 onClick={() => navigate(APP_PATHS.orderDetails(orderCode))}
++                 onClick={() => undefined}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+
+
+[Survived] CallExpression
+src/features/returns/ReturnRequestPage.tsx:244:17
+-                   setReasonError(undefined);
++                   ;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] CallExpression
+src/features/returns/ReturnRequestPage.tsx:280:17
+-                   setNotesError(undefined);
++                   ;
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] ArrowFunction
+src/features/returns/ReturnRequestPage.tsx:301:24
+-                 onClick={() => navigate(APP_PATHS.orderDetails(orderCode))}
++                 onClick={() => undefined}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:312:29
+-                 {submitting ? 'Đang gửi...' : 'Gửi yêu cầu hoàn hàng'}
++                 {submitting ? "" : 'Gửi yêu cầu hoàn hàng'}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+[Survived] StringLiteral
+src/features/returns/ReturnRequestPage.tsx:312:45
+-                 {submitting ? 'Đang gửi...' : 'Gửi yêu cầu hoàn hàng'}
++                 {submitting ? 'Đang gửi...' : ""}
+Tests ran:
+    customer returns, eligibility rules, and real-time updates test_validates_other_reason_notes_and_submits_eligible_return_request
+
+
+Ran 0.95 tests per mutant on average.
+-----------------------|------------------|----------|-----------|------------|----------|----------|
+                       | % Mutation score |          |           |            |          |          |
+File                   |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files              |  55.56 |   70.75 |       75 |         0 |         31 |       29 |        0 |
+ ReturnRequestPage.tsx |  55.56 |   70.75 |       75 |         0 |         31 |       29 |        0 |
+-----------------------|--------|---------|----------|-----------|------------|----------|----------|
+12:01:31 (24644) INFO JsonReporter Your report can be found at: file:///../output/mutation/react-page.json
+12:01:31 (24644) INFO MutationTestExecutor Done in 2 minutes and 53 seconds.
+12:01:32 (24644) INFO TemporaryDirectory Failed to delete stryker temp directory .\.stryker-tmp-react-page\sandbox-Hf3p2Q

@@ -1,0 +1,67 @@
+
+ RUN  v2.1.9 .
+      Coverage enabled with v8
+
+ ✓ tests/unit/validation-and-date.test.ts (7 tests) 41ms
+ ✓ tests/unit/realtime-session.test.ts (4 tests) 15ms
+ ✓ tests/unit/customer-returns-realtime.test.tsx (4 tests) 1241ms
+   ✓ customer returns, eligibility rules, and real-time updates > test_validates_other_reason_notes_and_submits_eligible_return_request 853ms
+ ✓ tests/unit/shipper-delivery.test.tsx (4 tests) 1607ms
+   ✓ shipper delivery management workflows > test_requires_confirmation_dialog_before_updating_status_or_reporting_issue 1083ms
+ ✓ tests/unit/auth-login.test.tsx (6 tests) 2061ms
+   ✓ authentication login and access boundaries > test_trims_and_lowercases_email_on_login_and_navigates_by_role 624ms
+   ✓ authentication login and access boundaries > test_displays_identical_error_message_for_any_rejected_credentials 1049ms
+ ✓ tests/unit/admin-dashboard.test.tsx (6 tests) 2617ms
+   ✓ admin dashboard workflows > test_lists_only_pending_orders_in_assignment_tab_and_assigns_selected_shipper 524ms
+   ✓ admin dashboard workflows > test_enforces_issue_resolution_rules_blocks_early_return_and_three_attempt_unresolved_rule 930ms
+   ✓ admin dashboard workflows > test_approves_rejects_with_reason_and_completes_active_return_requests 660ms
+ ✓ tests/unit/customer-orders.test.tsx (6 tests) 5034ms
+   ✓ customer order list, creation, and details workflows > test_validates_duplicate_products_invalid_quantities_and_recipient_limits_on_create 2787ms
+   ✓ customer order list, creation, and details workflows > test_preserves_draft_on_edit_cancels_immediately_or_submits_trimmed_order 1482ms
+ ✓ tests/unit/auth-register.test.tsx (5 tests) 10594ms
+   ✓ customer account registration > test_registers_valid_min_and_max_boundary_fields_and_navigates_signed_out_to_login 1063ms
+   ✓ customer account registration > test_shows_all_missing_errors_simultaneously_including_whitespace_only_password 597ms
+   ✓ customer account registration > test_rejects_overflowing_name_email_and_password_lengths_and_invalid_formats 7800ms
+   ✓ customer account registration > test_displays_error_banner_when_server_rejects_duplicate_email 1033ms
+
+ Test Files  8 passed (8)
+      Tests  42 passed (42)
+   Start at  11:58:19
+   Duration  14.78s (transform 1.35s, setup 5.20s, collect 4.85s, tests 23.21s, environment 13.61s, prepare 2.69s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.97 |    80.45 |   85.71 |   89.97 |                   
+ features/returns  |   89.61 |    79.06 |    62.5 |   89.61 |                   
+  ...questPage.tsx |   89.61 |    79.06 |    62.5 |   89.61 | ...38-142,171-176 
+ utils             |   90.39 |    81.11 |      95 |   90.39 |                   
+  date.ts          |      95 |    77.77 |     100 |      95 | 42-43             
+  order.ts         |      80 |       64 |   91.66 |      80 | ...,70-71,108-117 
+  validation.ts    |   96.33 |    91.48 |     100 |   96.33 | 124,133,150,156   
+-------------------|---------|----------|---------|---------|-------------------
+stderr | tests/unit/auth-register.test.tsx > customer account registration > test_renders_register_screen_with_exact_title_and_unconstrained_input_lengths
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/unit/admin-dashboard.test.tsx > admin dashboard workflows > test_lists_only_pending_orders_in_assignment_tab_and_assigns_selected_shipper
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/unit/auth-login.test.tsx > authentication login and access boundaries > test_renders_login_screen_with_exact_title_and_register_link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/unit/customer-orders.test.tsx > customer order list, creation, and details workflows > test_renders_customer_home_with_orders_and_without_search_or_money_fields
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/unit/shipper-delivery.test.tsx > shipper delivery management workflows > test_renders_shipper_assigned_shipments_and_action_visibility_matrix
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/unit/customer-returns-realtime.test.tsx > customer returns, eligibility rules, and real-time updates > test_refuses_return_request_when_order_not_delivered_expired_or_already_requested
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
